@@ -1,0 +1,7 @@
+<svg width="400" height="400" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="200" cy="200" r="190" fill="#86B5A9" stroke="#1A2D29" stroke-width="4"/>
+  <path d="M150 120h100v160H150z" fill="none" stroke="#1A2D29" stroke-width="8" stroke-linecap="round"/>
+  <path d="M150 140h100M150 180h100M150 220h100" stroke="#1A2D29" stroke-width="4"/>
+  <text x="200" y="310" font-family="Outfit" font-size="30" fill="#1A2D29" text-anchor="middle" font-weight="500">Papelería</text>
+  <text x="200" y="350" font-family="Outfit" font-size="50" fill="#1A2D29" text-anchor="middle" font-weight="800">ALex</text>
+</svg>

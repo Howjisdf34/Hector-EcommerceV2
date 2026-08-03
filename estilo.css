@@ -1,0 +1,147 @@
+/* =========================================
+   ESTILOS BASE Y FUENTES ELEGANTES
+   ========================================= */
+body { 
+    font-family: 'Inter', sans-serif; 
+    background-color: #FFF9FA; 
+    color: #3A4454; 
+}
+
+h1, h2, h3, h4, .font-heading {
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: -0.02em; 
+}
+
+/* =========================================
+   INPUTS DE FORMULARIO FINOS
+   ========================================= */
+.minimal-input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid #F4D8E0; 
+    background-color: #FFFFFF;
+    transition: all 0.3s ease;
+    font-size: 0.875rem;
+    color: #3A4454;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+}
+
+.minimal-input:focus {
+    outline: none;
+    border-color: #E297A9; 
+    box-shadow: 0 0 0 4px rgba(237, 178, 194, 0.2);
+}
+
+.minimal-input::placeholder { 
+    color: #A0AABF; 
+    font-weight: 400; 
+}
+
+.minimal-input.error {
+    border-color: #EF4444; 
+    background-color: #FEF2F2;
+}
+
+.minimal-input.error:focus {
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2);
+}
+
+/* =========================================
+   BARRA DE DESPLAZAMIENTO INVISIBLE
+   ========================================= */
+.custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background-color: #F4D8E0; border-radius: 20px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background-color: #EDB2C2; }
+
+/* =========================================
+   EFECTOS CHIDOS EN BOTONES Y ANIMACIONES
+   ========================================= */
+@keyframes fadeIn { 
+    from { opacity: 0; transform: translateY(15px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+.animate-fade { 
+    animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
+}
+
+/* --- MAGIA DEL BOTÓN: Efecto de luz (Shine) --- */
+.btn-premium {
+    position: relative;
+    overflow: hidden; /* Oculta el brillo cuando está fuera del botón */
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 1;
+}
+
+/* Esta es la barra de luz diagonal invisible */
+.btn-premium::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.25) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-25deg);
+    z-index: -1;
+    transition: all 0.6s ease;
+}
+
+/* Cuando pasas el mouse, la luz cruza de lado a lado */
+.btn-premium:hover::after {
+    left: 150%;
+    transition: all 0.6s ease;
+}
+
+.btn-premium:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px -5px rgba(58, 68, 84, 0.3); /* Sombra flotante chida */
+}
+
+.btn-premium:active { 
+    transform: scale(0.95); 
+}
+
+/* =========================================
+   DISEÑO DE LAS FOTOS Y TARJETAS
+   ========================================= */
+.caja-foto-producto {
+    height: 14rem;
+    width: 100%;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 1rem;
+}
+
+.foto-centrada {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.05));
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Efecto hover súper limpio en las tarjetas */
+.tarjeta-producto {
+    transition: all 0.4s ease;
+    background-color: #FFFFFF;
+    border: 1px solid #F4D8E0;
+    border-radius: 1.5rem;
+}
+
+.tarjeta-producto:hover {
+    box-shadow: 0 20px 40px -10px rgba(237, 178, 194, 0.5); /* Resplandor rosado más fuerte */
+    transform: translateY(-6px); /* Se levanta un poquito más */
+    border-color: #E297A9; 
+}
+
+.tarjeta-producto:hover .foto-centrada {
+    transform: scale(1.1); /* Zoom de la foto */
+}

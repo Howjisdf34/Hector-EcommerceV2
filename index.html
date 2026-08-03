@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papelería ALex - Cositas Bonitas y Escolares</title>
+    
+<link rel="icon" type="image/svg+xml" href="logo original.svg">    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alex: {
+                            pink: '#EDB2C2',
+                            pink_hover: '#E297A9',
+                            text_dark: '#3A4454',
+                            mint: '#86B5A9',
+                            bg_light: '#FFF9FA',
+                            card: '#FFFFFF',
+                            border: '#F4D8E0'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Outfit', 'sans-serif'],
+                        body: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="estilo.css">
+    
+</head>
+<body class="antialiased min-h-screen flex flex-col text-alex-text_dark bg-alex-bg_light">
+
+    <div class="bg-alex-mint text-white text-[10px] uppercase font-bold py-2.5 px-4 text-center tracking-[0.2em] font-heading">
+        ¡Surtimos tu lista escolar! <span class="opacity-50 mx-2">|</span> WhatsApp: 7531215749
+    </div>
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-alex-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- BRAND LOGO -->
+<div class="flex items-center gap-4 cursor-pointer group" onclick="showCatalog()">
+    <div class="w-16 h-16 rounded-full overflow-hidden flex items-center justify-center shrink-0 border-2 border-alex-border bg-white transition-all duration-500 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-alex-pink/50">
+        <!-- AQUÍ ESTÁ TU LOGO ORIGINAL -->
+        <img src="logo original.svg" alt="Logo ALex" class="w-[85%] h-[85%] object-contain">
+    </div>
+    <div class="flex flex-col justify-center">
+        <span class="font-heading font-extrabold text-2xl tracking-tight leading-none text-alex-text_dark group-hover:text-alex-pink_hover transition-colors">Papelería ALex</span>
+        <span class="text-[9px] uppercase tracking-widest text-alex-text_dark/60 font-bold mt-1">Cositas Bonitas y Escolares</span>
+    </div>
+</div>
+
+                <div class="flex items-center gap-4 sm:gap-6">
+                    <button onclick="toggleLoginModal()" id="btn-user-login" class="text-alex-text_dark/70 hover:text-alex-pink_hover transition-colors text-sm font-medium flex items-center gap-2">
+                        <i class="fa-regular fa-user text-lg group-hover:animate-bounce"></i>
+                        <span class="hidden sm:inline" id="text-user-login">Entrar</span>
+                    </button>
+
+                    <button onclick="toggleCartDrawer()" class="flex items-center gap-2 group transition-transform hover:scale-110">
+                        <div class="relative text-alex-text_dark group-hover:text-alex-pink_hover transition-colors">
+                            <i class="fa-solid fa-bag-shopping text-xl"></i>
+                            <span id="cart-badge-count" class="absolute -top-1 -right-2 bg-alex-mint text-white font-bold text-[9px] w-4 h-4 flex items-center justify-center rounded-full shadow-sm">0</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="checkout-top-bar" class="bg-white text-xs py-3 px-4 sm:px-8 justify-between items-center hidden border-b border-alex-border">
+            <button onclick="showCatalog()" class="text-alex-text_dark/70 hover:text-alex-pink_hover font-medium flex items-center gap-2 transition text-sm">
+                <i class="fa-solid fa-arrow-left"></i> Volver al catálogo
+            </button>
+            <span class="text-alex-mint font-bold text-xs uppercase tracking-widest" id="top-bar-msg">Pago Seguro</span>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        
+        <section id="view-catalog" class="block animate-fade pb-20">
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 pt-12 pb-16">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-12">
+                    <div class="max-w-2xl">
+                        <span class="text-alex-mint font-bold text-[10px] uppercase tracking-[0.2em] mb-4 block">Lista Escolar & Oficina</span>
+                        <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold font-heading text-alex-text_dark leading-[1.05] mb-6">
+                            Los mejores precios para tu material.
+                        </h1>
+                        <p class="text-alex-text_dark/70 text-base sm:text-lg font-normal mb-8 max-w-lg leading-relaxed">
+                            Encuentra lápices, pinturas, cartulinas y marcadores con surtido inmediato. Sencillo, bonito y directo a tus manos.
+                        </p>
+                    </div>
+
+                    <div class="w-full md:w-96 bg-white border border-alex-border p-6 rounded-[2rem] shadow-sm transform transition-all duration-500 hover:shadow-xl hover:shadow-alex-pink/20 hover:border-alex-pink_hover group cursor-pointer" onclick="openProductPage('Sharpie Dos Puntas', 30, 'Marcador permanente doble punta: fina para trazos marcados y ultra fina para detalles precisos.', 'sharpie.jpeg', 'Color de Tinta', 'Negro Permanente, Azul Permanente, Rojo Permanente')">
+                        <div class="caja-foto-producto bg-alex-bg_light rounded-2xl mb-6">
+                            <div class="absolute top-4 left-4 bg-alex-pink text-white text-[9px] uppercase tracking-widest font-bold py-1 px-3 rounded-full z-20 shadow-sm">Oferta</div>
+                            <img src="sharpie.jpeg" alt="Sharpie dos puntas" class="foto-centrada mix-blend-multiply">
+                        </div>
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <h3 class="font-bold font-heading text-xl text-alex-text_dark group-hover:text-alex-pink_hover transition-colors">Sharpie Twin</h3>
+                                <p class="text-xs text-alex-text_dark/60 mt-1">Doble punta permanente</p>
+                            </div>
+                            <span class="text-lg font-bold text-alex-pink_hover">$30</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-8">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 mb-10 border-b border-alex-border pb-6">
+                    <h2 class="text-2xl font-bold font-heading text-alex-text_dark">Catálogo</h2>
+
+                    <div class="flex gap-4 overflow-x-auto w-full sm:w-auto custom-scrollbar pb-2 sm:pb-0">
+                        <button onclick="filterCategory('all', this)" class="filter-btn shrink-0 text-alex-text_dark border-b-2 border-alex-text_dark pb-1 text-sm font-semibold transition">Todos</button>
+                        <button onclick="filterCategory('escritura', this)" class="filter-btn shrink-0 text-alex-text_dark/60 hover:text-alex-pink_hover border-b-2 border-transparent hover:border-alex-pink_hover pb-1 text-sm font-medium transition">Escritura</button>
+                        <button onclick="filterCategory('papeles', this)" class="filter-btn shrink-0 text-alex-text_dark/60 hover:text-alex-pink_hover border-b-2 border-transparent hover:border-alex-pink_hover pb-1 text-sm font-medium transition">Papeles</button>
+                        <button onclick="filterCategory('manualidades', this)" class="filter-btn shrink-0 text-alex-text_dark/60 hover:text-alex-pink_hover border-b-2 border-transparent hover:border-alex-pink_hover pb-1 text-sm font-medium transition">Manualidades</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8" id="products-grid">
+                    
+                    <div class="product-item tarjeta-producto escritura group cursor-pointer relative p-4" onclick="openProductPage('Bicolor Delgado', 10, 'Lápiz bicolor delgado rojo y azul para revisiones y ortografía.', 'bicolor.jpeg', 'Presentación', 'Individual, Paquete con Sacapuntas (+ $5)')">
+                        <div class="caja-foto-producto bg-alex-bg_light rounded-2xl mb-4 border border-alex-border/50">
+                            <img src="bicolor.jpeg" alt="Bicolor Delgado" class="foto-centrada mix-blend-multiply">
+                            <div class="absolute inset-0 bg-alex-text_dark/5 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center rounded-2xl backdrop-blur-[1px]">
+                                <span class="bg-white text-alex-text_dark font-medium text-xs py-2 px-6 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300">Ver Detalles</span>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold font-heading text-base text-alex-text_dark leading-tight group-hover:text-alex-pink_hover transition-colors">Bicolor Clásico</h3>
+                        <p class="text-xs text-alex-text_dark/60 mt-1 mb-2">Escritura</p>
+                        <span class="text-sm font-bold text-alex-pink_hover">$10.00</span>
+                    </div>
+
+                    <div class="product-item tarjeta-producto manualidades group cursor-pointer relative p-4" onclick="openProductPage('Lápiz Adhesivo Bully', 14, 'Lápiz adhesivo en barra marca Bully, excelente adherencia para papel y cartulina.', 'bully.jpeg', 'Tamaño', 'Pieza Estándar, Doble Pieza (+ $14)')">
+                        <div class="caja-foto-producto bg-alex-bg_light rounded-2xl mb-4 border border-alex-border/50">
+                            <img src="bully.jpeg" onerror="this.src='bicolor.jpeg'" alt="Lápiz Adhesivo Bully" class="foto-centrada mix-blend-multiply">
+                            <div class="absolute inset-0 bg-alex-text_dark/5 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center rounded-2xl backdrop-blur-[1px]">
+                                <span class="bg-white text-alex-text_dark font-medium text-xs py-2 px-6 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300">Ver Detalles</span>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold font-heading text-base text-alex-text_dark leading-tight group-hover:text-alex-pink_hover transition-colors">Pegamento Bully</h3>
+                        <p class="text-xs text-alex-text_dark/60 mt-1 mb-2">Manualidades</p>
+                        <span class="text-sm font-bold text-alex-pink_hover">$14.00</span>
+                    </div>
+
+                    <div class="product-item tarjeta-producto papeles group cursor-pointer relative p-4" onclick="openProductPage('Folder Tamaño Carta', 5, 'Folder de papel manila tamaño carta para organización de documentos.', 'foldertc.jpeg', 'Color', 'Manila, Azul Pastel, Rosa Pastel, Verde Pastel')">
+                        <div class="caja-foto-producto bg-alex-bg_light rounded-2xl mb-4 border border-alex-border/50">
+                            <img src="foldertc.jpeg" alt="Folder Carta" class="foto-centrada mix-blend-multiply">
+                            <div class="absolute inset-0 bg-alex-text_dark/5 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center rounded-2xl backdrop-blur-[1px]">
+                                <span class="bg-white text-alex-text_dark font-medium text-xs py-2 px-6 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300">Ver Detalles</span>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold font-heading text-base text-alex-text_dark leading-tight group-hover:text-alex-pink_hover transition-colors">Folder Carta</h3>
+                        <p class="text-xs text-alex-text_dark/60 mt-1 mb-2">Organización</p>
+                        <span class="text-sm font-bold text-alex-pink_hover">$5.00</span>
+                    </div>
+
+                    <div class="product-item tarjeta-producto papeles group cursor-pointer relative p-4" onclick="openProductPage('Cartulina Colores', 6, 'Pliego de cartulina disponible en gran variedad de colores.', 'cartulina normal.jpeg', 'Elige tu Color', 'Rojo, Azul, Amarillo, Verde, Negro, Blanco')">
+                        <div class="caja-foto-producto bg-alex-bg_light rounded-2xl mb-4 border border-alex-border/50">
+                            <img src="cartulina normal.jpeg" alt="Cartulina" class="foto-centrada mix-blend-multiply">
+                            <div class="absolute inset-0 bg-alex-text_dark/5 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center rounded-2xl backdrop-blur-[1px]">
+                                <span class="bg-white text-alex-text_dark font-medium text-xs py-2 px-6 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300">Ver Detalles</span>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold font-heading text-base text-alex-text_dark leading-tight group-hover:text-alex-pink_hover transition-colors">Cartulina Mate</h3>
+                        <p class="text-xs text-alex-text_dark/60 mt-1 mb-2">Papeles</p>
+                        <span class="text-sm font-bold text-alex-pink_hover">$6.00</span>
+                    </div>
+
+                    <div class="product-item tarjeta-producto papeles group cursor-pointer relative p-4" onclick="openProductPage('Cartulina Neón', 12, 'Cartulina en tono neón súper llamativo para proyectos destacados.', 'cartulina flourescente.jpeg', 'Tono Neón', 'Verde Neón, Amarillo Neón, Naranja Neón, Rosa Neón')">
+                        <div class="caja-foto-producto bg-alex-bg_light rounded-2xl mb-4 border border-alex-border/50">
+                            <img src="cartulina flourescente.jpeg" alt="Cartulina Neón" class="foto-centrada mix-blend-multiply">
+                            <div class="absolute inset-0 bg-alex-text_dark/5 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center rounded-2xl backdrop-blur-[1px]">
+                                <span class="bg-white text-alex-text_dark font-medium text-xs py-2 px-6 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300">Ver Detalles</span>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold font-heading text-base text-alex-text_dark leading-tight group-hover:text-alex-pink_hover transition-colors">Cartulina Fluorescente</h3>
+                        <p class="text-xs text-alex-text_dark/60 mt-1 mb-2">Papeles</p>
+                        <span class="text-sm font-bold text-alex-pink_hover">$12.00</span>
+                    </div>
+
+                    <div class="product-item tarjeta-producto manualidades group cursor-pointer relative p-4" onclick="openProductPage('Pintura Vinci', 16, 'Frasco de pintura témpera líquida Vinci no tóxica lavable.', 'vinci.jpeg', 'Color de Pintura', 'Rojo, Azul, Amarillo, Blanco, Negro, Verde')">
+                        <div class="caja-foto-producto bg-alex-bg_light rounded-2xl mb-4 border border-alex-border/50">
+                            <img src="vinci.jpeg" onerror="this.src='cartulina normal.jpeg'" alt="Pintura Vinci" class="foto-centrada mix-blend-multiply">
+                            <div class="absolute inset-0 bg-alex-text_dark/5 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center rounded-2xl backdrop-blur-[1px]">
+                                <span class="bg-white text-alex-text_dark font-medium text-xs py-2 px-6 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300">Ver Detalles</span>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold font-heading text-base text-alex-text_dark leading-tight group-hover:text-alex-pink_hover transition-colors">Pintura Témpera Vinci</h3>
+                        <p class="text-xs text-alex-text_dark/60 mt-1 mb-2">Arte</p>
+                        <span class="text-sm font-bold text-alex-pink_hover">$16.00</span>
+                    </div>
+
+                    <div class="product-item tarjeta-producto manualidades group cursor-pointer relative p-4" onclick="openProductPage('Silicón en Barra', 4, 'Barra de silicón caliente estándar para pistola de pegado.', 'silicon.jpeg', 'Grosor', 'Delgada (7mm), Gruesa (11mm) (+ $2)')">
+                        <div class="caja-foto-producto bg-alex-bg_light rounded-2xl mb-4 border border-alex-border/50">
+                            <img src="silicon.jpeg" alt="Silicón Barra" class="foto-centrada mix-blend-multiply">
+                            <div class="absolute inset-0 bg-alex-text_dark/5 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center rounded-2xl backdrop-blur-[1px]">
+                                <span class="bg-white text-alex-text_dark font-medium text-xs py-2 px-6 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300">Ver Detalles</span>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold font-heading text-base text-alex-text_dark leading-tight group-hover:text-alex-pink_hover transition-colors">Silicón Transparente</h3>
+                        <p class="text-xs text-alex-text_dark/60 mt-1 mb-2">Adhesivos</p>
+                        <span class="text-sm font-bold text-alex-pink_hover">$4.00</span>
+                    </div>
+
+                    <div class="product-item tarjeta-producto escritura group cursor-pointer relative p-4" onclick="openProductPage('Lápiz Maped HB', 8, 'Lápiz de grafito Maped cuerpo ergonómico con goma.', 'mapped.jpeg', 'Grado / Forma', 'HB Estándar, Triangular Ergónomico')">
+                        <div class="caja-foto-producto bg-alex-bg_light rounded-2xl mb-4 border border-alex-border/50">
+                            <img src="mapped.jpeg" alt="Lápiz Maped" class="foto-centrada mix-blend-multiply">
+                            <div class="absolute inset-0 bg-alex-text_dark/5 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center rounded-2xl backdrop-blur-[1px]">
+                                <span class="bg-white text-alex-text_dark font-medium text-xs py-2 px-6 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300">Ver Detalles</span>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold font-heading text-base text-alex-text_dark leading-tight group-hover:text-alex-pink_hover transition-colors">Lápiz Maped HB</h3>
+                        <p class="text-xs text-alex-text_dark/60 mt-1 mb-2">Escritura</p>
+                        <span class="text-sm font-bold text-alex-pink_hover">$8.00</span>
+                    </div>
+
+                    <div class="product-item tarjeta-producto escritura group cursor-pointer relative p-4" onclick="openProductPage('Lapicero Pin Point', 8, 'Bolígrafo Azor Pin Point de tinta fina y fluida.', 'pintpoint.jpeg', 'Color de Tinta', 'Negro, Azul, Rojo')">
+                        <div class="caja-foto-producto bg-alex-bg_light rounded-2xl mb-4 border border-alex-border/50">
+                            <img src="pintpoint.jpeg" alt="Lapicero Pin Point" class="foto-centrada mix-blend-multiply">
+                            <div class="absolute inset-0 bg-alex-text_dark/5 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center rounded-2xl backdrop-blur-[1px]">
+                                <span class="bg-white text-alex-text_dark font-medium text-xs py-2 px-6 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300">Ver Detalles</span>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold font-heading text-base text-alex-text_dark leading-tight group-hover:text-alex-pink_hover transition-colors">Bolígrafo Pin Point</h3>
+                        <p class="text-xs text-alex-text_dark/60 mt-1 mb-2">Escritura</p>
+                        <span class="text-sm font-bold text-alex-pink_hover">$8.00</span>
+                    </div>
+<!-- NUEVOS PRODUCTOS ABAJO DE ESTA LÍNEA -->
+
+                    <div class="product-item tarjeta-producto manualidades group cursor-pointer relative p-4" onclick="openProductPage('Resistol Líquido 850', 18, 'Pegamento blanco escolar clásico. Secado rápido e ideal para madera, papel y cartón.', 'resistol liquido.jpeg', 'Tamaño', 'Chico (110g), Grande (250g) (+ $12)')">
+                        <div class="caja-foto-producto bg-alex-bg_light rounded-2xl mb-4 border border-alex-border/50">
+                            <img src="resistol liquido.jpeg" alt="Resistol Líquido" class="foto-centrada mix-blend-multiply">
+                            <div class="absolute inset-0 bg-alex-text_dark/5 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center rounded-2xl backdrop-blur-[1px]">
+                                <span class="bg-white text-alex-text_dark font-medium text-xs py-2 px-6 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300">Ver Detalles</span>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold font-heading text-base text-alex-text_dark leading-tight group-hover:text-alex-pink_hover transition-colors">Resistol Líquido</h3>
+                        <p class="text-xs text-alex-text_dark/60 mt-1 mb-2">Manualidades</p>
+                        <span class="text-sm font-bold text-alex-pink_hover">$18.00</span>
+                    </div>
+
+                    <div class="product-item tarjeta-producto manualidades group cursor-pointer relative p-4" onclick="openProductPage('Barra de Plastilina', 12, 'Plastilina escolar no tóxica, súper suave y fácil de moldear. No mancha.', 'plastilina.jpeg', 'Color', 'Surtido, Rojo, Azul, Verde, Amarillo')">
+                        <div class="caja-foto-producto bg-alex-bg_light rounded-2xl mb-4 border border-alex-border/50">
+                            <img src="plastilina.jpeg" alt="Plastilina" class="foto-centrada mix-blend-multiply">
+                            <div class="absolute inset-0 bg-alex-text_dark/5 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center rounded-2xl backdrop-blur-[1px]">
+                                <span class="bg-white text-alex-text_dark font-medium text-xs py-2 px-6 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300">Ver Detalles</span>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold font-heading text-base text-alex-text_dark leading-tight group-hover:text-alex-pink_hover transition-colors">Barra de Plastilina</h3>
+                        <p class="text-xs text-alex-text_dark/60 mt-1 mb-2">Manualidades</p>
+                        <span class="text-sm font-bold text-alex-pink_hover">$12.00</span>
+                    </div>
+
+                   <div class="product-item tarjeta-producto escritura group cursor-pointer relative p-4" onclick="openProductPage('Sacapuntas de Plástico', 5, 'Sacapuntas de plástico resistente en colores surtidos con navaja de excelente filo.', 'sacapuntas.jpeg', 'Tipo', 'Un orificio, Doble orificio (+ $3)')">
+                        <div class="caja-foto-producto bg-alex-bg_light rounded-2xl mb-4 border border-alex-border/50">
+                            <img src="sacapuntas.jpeg" alt="Sacapuntas" class="foto-centrada mix-blend-multiply">
+                            <div class="absolute inset-0 bg-alex-text_dark/5 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center rounded-2xl backdrop-blur-[1px]">
+                                <span class="bg-white text-alex-text_dark font-medium text-xs py-2 px-6 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300">Ver Detalles</span>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold font-heading text-base text-alex-text_dark leading-tight group-hover:text-alex-pink_hover transition-colors">Sacapuntas de Plástico</h3>
+                        <p class="text-xs text-alex-text_dark/60 mt-1 mb-2">Escritura</p>
+                        <span class="text-sm font-bold text-alex-pink_hover">$5.00</span>
+                    </div>
+
+                    <div class="product-item tarjeta-producto escritura group cursor-pointer relative p-4" onclick="openProductPage('Colores Blanca Nieves', 45, 'Caja con 12 lápices de colores Blanca Nieves. Trazo suave, resistente y colores vivos.', 'colores blanca nieves.jpeg', 'Presentación', 'Caja 12 pzas, Caja 24 pzas (+ $35)')">
+                        <div class="caja-foto-producto bg-alex-bg_light rounded-2xl mb-4 border border-alex-border/50">
+                            <img src="colores blanca nieves.jpeg" alt="Colores Blanca Nieves" class="foto-centrada mix-blend-multiply">
+                            <div class="absolute inset-0 bg-alex-text_dark/5 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center rounded-2xl backdrop-blur-[1px]">
+                                <span class="bg-white text-alex-text_dark font-medium text-xs py-2 px-6 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300">Ver Detalles</span>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold font-heading text-base text-alex-text_dark leading-tight group-hover:text-alex-pink_hover transition-colors">Colores Blanca Nieves</h3>
+                        <p class="text-xs text-alex-text_dark/60 mt-1 mb-2">Escritura</p>
+                        <span class="text-sm font-bold text-alex-pink_hover">$45.00</span>
+                    </div>
+
+                    <div class="product-item tarjeta-producto escritura group cursor-pointer relative p-4" onclick="openProductPage('Colores Prismacolor', 150, 'Caja de 12 colores Prismacolor Junior. Calidad premium, mina gruesa resistente a roturas.', 'colores prismacolor.jpeg', 'Piezas', '12 pzas, 24 pzas (+ $120)')">
+                        <div class="caja-foto-producto bg-alex-bg_light rounded-2xl mb-4 border border-alex-border/50">
+                            <img src="colores prismacolor.jpeg" alt="Colores Prismacolor" class="foto-centrada mix-blend-multiply">
+                            <div class="absolute inset-0 bg-alex-text_dark/5 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center rounded-2xl backdrop-blur-[1px]">
+                                <span class="bg-white text-alex-text_dark font-medium text-xs py-2 px-6 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300">Ver Detalles</span>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold font-heading text-base text-alex-text_dark leading-tight group-hover:text-alex-pink_hover transition-colors">Colores Prismacolor</h3>
+                        <p class="text-xs text-alex-text_dark/60 mt-1 mb-2">Escritura</p>
+                        <span class="text-sm font-bold text-alex-pink_hover">$150.00</span>
+                    </div>
+
+                    <div class="product-item tarjeta-producto papeles group cursor-pointer relative p-4" onclick="openProductPage('Libreta Económica', 18, 'Libreta de espiral económica de 100 hojas. Ideal para apuntes rápidos y tareas.', 'libreta economica.jpeg', 'Rayado', 'Raya, Cuadro Chico, Cuadro Grande, Blanco')">
+                        <div class="caja-foto-producto bg-alex-bg_light rounded-2xl mb-4 border border-alex-border/50">
+                            <img src="libreta economica.jpeg" alt="Libreta Económica" class="foto-centrada mix-blend-multiply">
+                            <div class="absolute inset-0 bg-alex-text_dark/5 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center rounded-2xl backdrop-blur-[1px]">
+                                <span class="bg-white text-alex-text_dark font-medium text-xs py-2 px-6 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300">Ver Detalles</span>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold font-heading text-base text-alex-text_dark leading-tight group-hover:text-alex-pink_hover transition-colors">Libreta Económica</h3>
+                        <p class="text-xs text-alex-text_dark/60 mt-1 mb-2">Papeles</p>
+                        <span class="text-sm font-bold text-alex-pink_hover">$18.00</span>
+                    </div>
+
+                    <div class="product-item tarjeta-producto papeles group cursor-pointer relative p-4" onclick="openProductPage('Libreta Pasta Dura', 85, 'Libreta profesional de pasta dura cosida. Muy resistente y con hojas de alto gramaje.', 'libreta cara.jpeg', 'Tipo de Hoja', 'Raya, Cuadro Chico, Cuadro Grande')">
+                        <div class="caja-foto-producto bg-alex-bg_light rounded-2xl mb-4 border border-alex-border/50">
+                            <img src="libreta cara.jpeg" alt="Libreta Profesional" class="foto-centrada mix-blend-multiply">
+                            <div class="absolute inset-0 bg-alex-text_dark/5 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center rounded-2xl backdrop-blur-[1px]">
+                                <span class="bg-white text-alex-text_dark font-medium text-xs py-2 px-6 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300">Ver Detalles</span>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold font-heading text-base text-alex-text_dark leading-tight group-hover:text-alex-pink_hover transition-colors">Libreta Pasta Dura</h3>
+                        <p class="text-xs text-alex-text_dark/60 mt-1 mb-2">Papeles</p>
+                        <span class="text-sm font-bold text-alex-pink_hover">$85.00</span>
+                    </div>
+                </div>
+                
+            </div>
+            
+        </section>
+
+        <section id="view-product" class="hidden animate-fade py-12 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-8">
+                <div class="flex flex-col md:flex-row gap-16 lg:gap-24 items-center">
+                    
+                    <div class="w-full md:w-1/2">
+                        <div class="bg-white rounded-[2rem] border border-alex-border p-10 h-96 md:h-[550px] flex items-center justify-center shadow-sm relative group overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-alex-bg_light to-transparent opacity-50 z-0"></div>
+                            <img id="page-product-img" src="" alt="Producto" class="max-w-full max-h-full object-contain mix-blend-multiply drop-shadow-2xl relative z-10 transition-transform duration-500 group-hover:scale-105">
+                        </div>
+                    </div>
+
+                    <div class="w-full md:w-1/2 flex flex-col justify-center">
+                        <div class="mb-8">
+                            <h1 id="page-product-title" class="text-4xl lg:text-5xl font-extrabold font-heading text-alex-text_dark leading-tight">Nombre del Producto</h1>
+                            <p id="page-product-desc" class="text-lg text-alex-text_dark/70 mt-4 leading-relaxed font-light">Descripción detallada del producto.</p>
+                        </div>
+
+                        <div class="mb-8">
+                            <span id="page-product-price" class="text-4xl font-bold font-heading text-alex-pink_hover">$0.00</span>
+                        </div>
+
+                        <div class="border-t border-alex-border pt-8 mb-8">
+                            <label id="page-option-title" class="block font-medium text-xs text-alex-text_dark/60 uppercase tracking-widest mb-4">Opciones:</label>
+                            <div class="space-y-3" id="options-container">
+                                </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-center gap-4 border-t border-alex-border pt-8">
+                            <div class="flex items-center justify-between border border-alex-border rounded-full px-4 py-2 w-full sm:w-32 shadow-sm">
+                                <button onclick="updatePageQty(-1)" class="text-alex-text_dark/60 hover:text-alex-pink_hover text-xl transition-colors">-</button>
+                                <span id="page-product-qty" class="font-semibold text-alex-text_dark w-8 text-center">1</span>
+                                <button onclick="updatePageQty(1)" class="text-alex-text_dark/60 hover:text-alex-pink_hover text-xl transition-colors">+</button>
+                            </div>
+
+                            <button onclick="confirmPageAddToCart()" class="btn-premium flex-grow w-full bg-alex-text_dark text-white py-4 rounded-full text-sm font-semibold tracking-wide flex justify-center items-center gap-2">
+                                Añadir a la bolsita
+                            </button>
+                        </div>
+                        
+                        <div class="mt-8 flex gap-6 text-xs text-alex-text_dark/60 font-medium">
+                            <span class="flex items-center gap-2 text-alex-mint"><i class="fa-solid fa-truck"></i> Envío Local Rápido</span>
+                            <span class="flex items-center gap-2"><i class="fa-solid fa-shield-check"></i> Garantía ALex</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="view-checkout" class="hidden animate-fade py-12 bg-white">
+            <div class="max-w-5xl mx-auto px-4 sm:px-8">
+                
+                <div class="mb-10 text-center sm:text-left">
+                    <h2 class="text-4xl font-extrabold font-heading text-alex-text_dark">Checkout</h2>
+                    <p class="text-base text-alex-text_dark/70 mt-2 font-light">Completa tu información para el envío.</p>
+                </div>
+
+                <div class="flex flex-col lg:flex-row gap-12">
+                    
+                    <div class="w-full lg:w-3/5 space-y-8">
+                        
+                        <div class="bg-alex-bg_light p-8 rounded-[2rem] border border-alex-border shadow-sm">
+                            <h3 class="text-xl font-bold font-heading text-alex-text_dark mb-6 border-b border-alex-border pb-4 flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-full bg-alex-pink text-white flex items-center justify-center text-sm shadow-md">1</span> Dirección de Entrega
+                            </h3>
+                            
+                            <form id="checkout-form" class="space-y-5">
+                                <div>
+                                    <label class="block text-xs font-semibold text-alex-text_dark/70 mb-1">Nombre Completo</label>
+                                    <input type="text" id="chk-nombre" placeholder="Tu nombre" class="minimal-input req-field">
+                                    <p class="text-red-500 text-[10px] mt-1 hidden error-msg">Requerido.</p>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-alex-text_dark/70 mb-1">Calle y Número</label>
+                                    <input type="text" id="chk-calle" placeholder="Ej. Av. Principal 123" class="minimal-input req-field">
+                                    <p class="text-red-500 text-[10px] mt-1 hidden error-msg">Requerido.</p>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-alex-text_dark/70 mb-1">Colonia</label>
+                                        <input type="text" id="chk-colonia" placeholder="Tu colonia" class="minimal-input req-field">
+                                        <p class="text-red-500 text-[10px] mt-1 hidden error-msg">Requerido.</p>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-alex-text_dark/70 mb-1">WhatsApp</label>
+                                        <input type="tel" id="chk-tel" placeholder="753 121 5749" class="minimal-input req-field">
+                                        <p class="text-red-500 text-[10px] mt-1 hidden error-msg">Requerido.</p>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="bg-alex-bg_light p-8 rounded-[2rem] border border-alex-border shadow-sm">
+                            <h3 class="text-xl font-bold font-heading text-alex-text_dark mb-6 border-b border-alex-border pb-4 flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-full bg-alex-pink text-white flex items-center justify-center text-sm shadow-md">2</span> Método de Pago
+                            </h3>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                                <label class="border-2 border-alex-pink_hover bg-white p-4 rounded-xl flex items-center gap-3 cursor-pointer shadow-sm">
+                                    <input type="radio" id="pay-card" name="pay_method" value="card" checked class="accent-alex-pink_hover w-4 h-4" onchange="toggleCardFields()">
+                                    <span class="font-medium text-sm text-alex-text_dark">Tarjeta de Crédito</span>
+                                </label>
+                                <label class="border-2 border-alex-border bg-white/50 p-4 rounded-xl flex items-center gap-3 cursor-pointer hover:bg-white transition shadow-sm">
+                                    <input type="radio" id="pay-cash" name="pay_method" value="cash" class="accent-alex-pink_hover w-4 h-4" onchange="toggleCardFields()">
+                                    <span class="font-medium text-sm text-alex-text_dark/60">Efectivo al recibir</span>
+                                </label>
+                            </div>
+
+                            <div id="card-details-container" class="space-y-5 transition-all duration-300">
+                                <div>
+                                    <label class="block text-xs font-semibold text-alex-text_dark/70 mb-1">Nombre en la Tarjeta</label>
+                                    <input type="text" placeholder="Como aparece en el plástico" class="minimal-input card-req-field">
+                                    <p class="text-red-500 text-[10px] mt-1 hidden error-msg">Requerido.</p>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-alex-text_dark/70 mb-1">Número de Tarjeta</label>
+                                    <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" class="minimal-input font-mono tracking-widest card-req-field">
+                                    <p class="text-red-500 text-[10px] mt-1 hidden error-msg">Requerido.</p>
+                                </div>
+                                <div class="grid grid-cols-2 gap-5">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-alex-text_dark/70 mb-1">Vencimiento</label>
+                                        <input type="text" placeholder="MM/AA" class="minimal-input font-mono text-center card-req-field">
+                                        <p class="text-red-500 text-[10px] mt-1 hidden error-msg">Requerido.</p>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-alex-text_dark/70 mb-1">CVV</label>
+                                        <input type="password" placeholder="***" maxlength="4" class="minimal-input font-mono text-center card-req-field">
+                                        <p class="text-red-500 text-[10px] mt-1 hidden error-msg">Requerido.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="w-full lg:w-2/5">
+                        <div class="bg-white p-8 rounded-[2rem] border border-alex-border lg:sticky lg:top-28 shadow-xl shadow-alex-pink/10">
+                            <h3 class="text-lg font-bold font-heading text-alex-text_dark border-b border-alex-border pb-4 mb-6">Resumen de Orden</h3>
+                            
+                            <div id="checkout-items-list" class="space-y-4 mb-6 max-h-60 overflow-y-auto custom-scrollbar pr-2">
+                                </div>
+
+                            <div class="space-y-3 text-sm text-alex-text_dark/70 border-t border-alex-border pt-6">
+                                <div class="flex justify-between">
+                                    <span>Subtotal</span>
+                                    <span id="chk-subtotal" class="font-medium text-alex-text_dark">$0.00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Envío</span>
+                                    <span class="font-medium text-alex-text_dark">$15.00</span>
+                                </div>
+                                <div class="flex justify-between text-alex-mint hidden" id="chk-discount-row">
+                                    <span>Descuento</span>
+                                    <span id="chk-discount" class="font-medium">-$0.00</span>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-center text-xl font-bold font-heading text-alex-text_dark border-t border-alex-border pt-6 mt-6">
+                                <span>Total</span>
+                                <span id="chk-total" class="text-alex-pink_hover">$0.00</span>
+                            </div>
+
+                            <button onclick="processPayment(this)" class="btn-premium w-full mt-8 bg-alex-text_dark text-white font-semibold py-4 rounded-xl text-sm tracking-wide flex justify-center items-center gap-2">
+                                Procesar Pago
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-alex-border py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <span class="font-heading font-extrabold text-xl text-alex-text_dark">Papelería ALex.</span>
+                <span class="text-xs text-alex-text_dark/60">© 2026 Todos los derechos reservados.</span>
+            </div>
+            <div class="flex gap-6 text-alex-text_dark/60 text-lg">
+                <i class="fa-brands fa-instagram hover:text-alex-pink_hover cursor-pointer transition-colors"></i>
+                <i class="fa-brands fa-tiktok hover:text-alex-pink_hover cursor-pointer transition-colors"></i>
+                <i class="fa-brands fa-whatsapp hover:text-alex-pink_hover cursor-pointer transition-colors"></i>
+            </div>
+        </div>
+    </footer>
+
+    <div id="login-modal" class="fixed inset-0 bg-alex-text_dark/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] shadow-2xl w-full max-w-sm overflow-hidden transform transition-all border-4 border-alex-border">
+            <div class="p-8 relative">
+                <button onclick="toggleLoginModal()" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center text-alex-text_dark/40 hover:text-alex-pink_hover transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                
+                <div class="mb-8 mt-2 text-center">
+                    <div id="modal-title-icon" class="w-16 h-16 bg-alex-pink rounded-full flex items-center justify-center mx-auto mb-3 text-white text-2xl shadow-md border-[3px] border-white">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                    </div>
+                    <h2 id="modal-title-text" class="text-2xl font-black font-heading text-alex-text_dark">Iniciar Sesión</h2>
+                    <p id="modal-title-sub" class="text-xs text-alex-text_dark/60 font-semibold mt-1">Accede a tu cuenta ALex.</p>
+                </div>
+                
+                <div id="view-login" class="block animate-fade">
+                    <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
+                        <div>
+                            <input type="email" required placeholder="Correo electrónico" class="minimal-input">
+                        </div>
+                        <div>
+                            <input type="password" required placeholder="Contraseña" class="minimal-input">
+                        </div>
+                        
+                        <div class="flex justify-between items-center px-1 py-1">
+                            <label class="flex items-center gap-2 cursor-pointer group">
+                                <input type="checkbox" class="accent-alex-pink_hover w-4 h-4 cursor-pointer">
+                                <span class="text-xs font-bold text-alex-text_dark/60 group-hover:text-alex-text_dark transition-colors">Recordarme</span>
+                            </label>
+                            <a href="#" class="text-xs font-bold text-alex-text_dark/60 hover:text-alex-pink_hover underline transition-colors">¿Olvidaste la clave?</a>
+                        </div>
+                        
+                        <button type="submit" id="btn-submit-login" class="btn-premium w-full bg-alex-text_dark text-white font-bold py-3.5 rounded-xl text-sm mt-4">
+                            Entrar
+                        </button>
+                    </form>
+                    
+                    <div class="mt-6 text-center text-xs font-bold text-alex-text_dark/60 border-t border-alex-border pt-4">
+                        ¿No tienes cuenta? <button onclick="switchLoginView('register')" type="button" class="text-alex-mint font-black hover:underline transition-colors">Regístrate</button>
+                    </div>
+                </div>
+
+                <div id="view-register" class="hidden animate-fade">
+                    <form id="form-register" onsubmit="handleRegister(event)" class="space-y-4">
+                        <div>
+                            <input type="text" required placeholder="Nombre completo" class="minimal-input">
+                        </div>
+                        <div>
+                            <input type="email" required placeholder="Correo electrónico" class="minimal-input">
+                        </div>
+                        <div>
+                            <input type="password" required placeholder="Crear contraseña" class="minimal-input">
+                        </div>
+                        
+                        <button type="submit" id="btn-submit-register" class="btn-premium w-full bg-alex-mint text-white font-bold py-3.5 rounded-xl text-sm mt-4">
+                            Crear Cuenta
+                        </button>
+                    </form>
+                    
+                    <div class="mt-6 text-center text-xs font-bold text-alex-text_dark/60 border-t border-alex-border pt-4">
+                        ¿Ya tienes cuenta? <button onclick="switchLoginView('login')" type="button" class="text-alex-pink_hover font-black hover:underline transition-colors">Inicia sesión</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-drawer" class="fixed inset-0 bg-alex-text_dark/40 backdrop-blur-sm z-50 hidden">
+        <div class="absolute top-0 right-0 w-full sm:max-w-md h-full bg-white shadow-2xl flex flex-col justify-between border-l border-alex-border" id="drawer-panel" style="transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+            <div class="p-6 sm:p-8 border-b border-alex-border flex justify-between items-center bg-white z-10 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-alex-pink/20 text-alex-pink_hover rounded-full flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <h3 class="font-bold font-heading text-2xl text-alex-text_dark">Bolsita</h3>
+                </div>
+                <button onclick="toggleCartDrawer()" class="w-8 h-8 rounded-full bg-alex-bg_light flex items-center justify-center text-alex-text_dark/60 hover:text-alex-text_dark hover:bg-alex-border transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div id="cart-items-list" class="p-6 sm:p-8 overflow-y-auto flex-grow bg-white space-y-6 custom-scrollbar"></div>
+
+            <div class="p-6 sm:p-8 bg-alex-bg_light border-t border-alex-border shadow-[0_-10px_20px_rgba(244,216,224,0.3)]">
+                <div class="flex gap-2 mb-6">
+                    <input type="text" id="promo-code" placeholder="Código mágico" class="minimal-input bg-white !py-2.5 text-xs shadow-sm">
+                    <button onclick="applyPromo()" class="btn-premium bg-alex-text_dark text-white text-xs font-bold px-6 rounded-xl hover:bg-black transition">Aplicar</button>
+                </div>
+                
+                <div class="space-y-2 text-sm text-alex-text_dark/70 mb-6 font-medium">
+                    <div class="flex justify-between">
+                        <span>Subtotal</span>
+                        <span id="drawer-subtotal" class="font-bold text-alex-text_dark">$0.00</span>
+                    </div>
+                    <div class="flex justify-between text-alex-mint hidden" id="drawer-discount-row">
+                        <span>Descuento</span>
+                        <span id="drawer-discount" class="font-bold">-$0.00</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center border-t border-alex-border pt-4 mb-6">
+                    <span class="font-bold font-heading text-lg text-alex-text_dark">Total</span>
+                    <span id="drawer-total" class="text-3xl font-black text-alex-pink_hover">$0.00</span>
+                </div>
+                
+                <button onclick="proceedToCheckout()" class="btn-premium w-full bg-alex-mint text-white font-bold py-4 rounded-xl text-sm tracking-wide disabled:opacity-50 shadow-lg shadow-teal-500/20" id="btn-proceed-checkout">
+                    Continuar al Pago
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        let cart = [];
+        let discountMultiplier = 0; 
+        let currentItem = { name: '', price: 0, desc: '', img: '', qty: 1 };
+        const SHIPPING_FEE = 15.00;
+
+        const drawerOverlay = document.getElementById('cart-drawer');
+        const drawerPanel = document.getElementById('drawer-panel');
+
+        /* ====== LOGICA DEL LOGIN Y REGISTRO ====== */
+        function toggleLoginModal() {
+            const modal = document.getElementById('login-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                switchLoginView('login');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function switchLoginView(view) {
+            if(view === 'register') {
+                document.getElementById('view-login').classList.add('hidden');
+                document.getElementById('view-register').classList.remove('hidden');
+                document.getElementById('modal-title-text').innerText = 'Crear Cuenta';
+                document.getElementById('modal-title-sub').innerText = 'Únete a Papelería ALex.';
+                document.getElementById('modal-title-icon').innerHTML = '<i class="fa-solid fa-user-plus"></i>';
+            } else {
+                document.getElementById('view-register').classList.add('hidden');
+                document.getElementById('view-login').classList.remove('hidden');
+                document.getElementById('modal-title-text').innerText = 'Iniciar Sesión';
+                document.getElementById('modal-title-sub').innerText = 'Accede a tu cuenta ALex.';
+                document.getElementById('modal-title-icon').innerHTML = '<i class="fa-solid fa-user-astronaut"></i>';
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault(); 
+            const btn = document.getElementById('btn-submit-login');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Entrando...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                toggleLoginModal();
+                alert("Has iniciado sesión correctamente.");
+                document.getElementById('text-user-login').innerText = "Mi Perfil";
+                btn.innerHTML = 'Entrar';
+                btn.disabled = false;
+                document.getElementById('form-login').reset();
+            }, 1000);
+        }
+
+        function handleRegister(e) {
+            e.preventDefault(); 
+            const btn = document.getElementById('btn-submit-register');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Registrando...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                toggleLoginModal();
+                alert("Cuenta creada con éxito.");
+                document.getElementById('text-user-login').innerText = "Mi Perfil";
+                btn.innerHTML = 'Crear Cuenta';
+                btn.disabled = false;
+                document.getElementById('form-register').reset();
+            }, 1000);
+        }
+        /* ========================================= */
+
+        function toggleCartDrawer() {
+            if (drawerOverlay.classList.contains('hidden')) {
+                drawerOverlay.classList.remove('hidden');
+                void drawerPanel.offsetWidth; 
+                drawerPanel.style.transform = 'translateX(0)';
+            } else {
+                drawerPanel.style.transform = 'translateX(100%)';
+                setTimeout(() => { drawerOverlay.classList.add('hidden'); }, 400);
+            }
+        }
+
+        function showCatalog() {
+            document.getElementById('view-catalog').classList.remove('hidden');
+            document.getElementById('view-product').classList.add('hidden');
+            document.getElementById('view-checkout').classList.add('hidden');
+            
+            const topBar = document.getElementById('checkout-top-bar');
+            topBar.className = "bg-white text-xs py-3 px-4 sm:px-8 justify-between items-center hidden border-b border-alex-border";
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ACTUALIZACIÓN MINIMALISTA OPCIONES (CON TUS COLORES) */
+        function openProductPage(name, price, desc, img, optTitle, optionsString) {
+            currentItem = { name, price, desc, img, qty: 1 };
+            
+            document.getElementById('page-product-title').innerText = name;
+            document.getElementById('page-product-desc').innerText = desc;
+            document.getElementById('page-product-img').src = img;
+            document.getElementById('page-product-qty').innerText = "1";
+            document.getElementById('page-option-title').innerText = optTitle;
+            
+            const optionsArray = optionsString.split(',');
+            const container = document.getElementById('options-container');
+            
+            container.innerHTML = optionsArray.map((opt, index) => `
+                <label class="flex items-center justify-between p-4 border-2 ${index === 0 ? 'border-alex-pink_hover bg-alex-pink/10 text-alex-text_dark' : 'border-alex-border text-alex-text_dark/60 hover:border-alex-pink_hover hover:bg-alex-bg_light'} rounded-xl cursor-pointer transition-all option-label shadow-sm">
+                    <span class="text-sm font-bold option-text">${opt.trim()}</span>
+                    <input type="radio" name="page_product_option" value="opt${index}" ${index === 0 ? 'checked' : ''} class="hidden">
+                </label>
+            `).join('');
+
+            document.querySelectorAll('input[name="page_product_option"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    document.querySelectorAll('.option-label').forEach(label => {
+                        label.className = "flex items-center justify-between p-4 border-2 border-alex-border text-alex-text_dark/60 hover:border-alex-pink_hover hover:bg-alex-bg_light rounded-xl cursor-pointer transition-all option-label shadow-sm";
+                    });
+                    
+                    this.parentElement.className = "flex items-center justify-between p-4 border-2 border-alex-pink_hover bg-alex-pink/10 text-alex-text_dark rounded-xl cursor-pointer transition-all option-label shadow-sm";
+                    updatePageTotal();
+                });
+            });
+
+            updatePageTotal();
+
+            document.getElementById('view-catalog').classList.add('hidden');
+            document.getElementById('view-checkout').classList.add('hidden');
+            document.getElementById('view-product').classList.remove('hidden');
+            
+            const topBar = document.getElementById('checkout-top-bar');
+            topBar.className = "bg-white text-xs py-3 px-4 sm:px-8 justify-between items-center flex border-b border-alex-border shadow-sm";
+            document.getElementById('top-bar-msg').innerHTML = '';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updatePageQty(delta) {
+            currentItem.qty = Math.max(1, currentItem.qty + delta);
+            document.getElementById('page-product-qty').innerText = currentItem.qty;
+            updatePageTotal();
+        }
+
+        function updatePageTotal() {
+            let extraPrice = 0;
+            const checkedOptText = document.querySelector('input[name="page_product_option"]:checked').previousElementSibling.innerText;
+            if(checkedOptText.includes('+ $')){
+                extraPrice = parseInt(checkedOptText.split('+ $')[1].replace(')', ''));
+            }
+            const total = (currentItem.price + extraPrice) * currentItem.qty;
+            document.getElementById('page-product-price').innerText = `$${total.toFixed(2)} MXN`;
+        }
+
+        function confirmPageAddToCart() {
+            const checkedOptText = document.querySelector('input[name="page_product_option"]:checked').previousElementSibling.innerText;
+            let extraPrice = 0;
+            if(checkedOptText.includes('+ $')){
+                extraPrice = parseInt(checkedOptText.split('+ $')[1].replace(')', ''));
+            }
+            const finalName = `${currentItem.name} (${checkedOptText.split(' (+')[0]})`;
+            const finalPrice = currentItem.price + extraPrice;
+
+            const index = cart.findIndex(i => i.name === finalName);
+            if(index > -1) {
+                cart[index].qty += currentItem.qty;
+            } else {
+                cart.push({ name: finalName, price: finalPrice, img: currentItem.img, qty: currentItem.qty });
+            }
+            
+            updateCartData();
+            toggleCartDrawer(); 
+        }
+
+        function showCheckout() {
+            if(cart.length === 0) {
+                alert("Tu bolsita está vacía. ¡Agrega cositas bonitas!");
+                return;
+            }
+            if (!drawerOverlay.classList.contains('hidden')) toggleCartDrawer();
+            
+            document.getElementById('view-catalog').classList.add('hidden');
+            document.getElementById('view-product').classList.add('hidden');
+            document.getElementById('view-checkout').classList.remove('hidden');
+            
+            const topBar = document.getElementById('checkout-top-bar');
+            topBar.className = "bg-white text-xs py-3 px-4 sm:px-8 justify-between items-center flex border-b border-alex-border shadow-sm";
+            document.getElementById('top-bar-msg').innerHTML = '<i class="fa-solid fa-lock mr-1"></i> Pago Seguro';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderCheckoutSummary();
+        }
+
+        function proceedToCheckout() { showCheckout(); }
+
+        function filterCategory(category, btnElement) {
+            const items = document.querySelectorAll('.product-item');
+            const btns = document.querySelectorAll('.filter-btn');
+            
+            btns.forEach(b => {
+                b.className = "filter-btn shrink-0 text-alex-text_dark/60 hover:text-alex-pink_hover border-b-2 border-transparent hover:border-alex-pink_hover pb-1 text-sm font-bold transition";
+            });
+            btnElement.className = "filter-btn shrink-0 text-alex-text_dark border-b-2 border-alex-text_dark pb-1 text-sm font-black transition";
+
+            items.forEach(item => {
+                if(category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function changeCartQty(index, delta) {
+            cart[index].qty += delta;
+            if(cart[index].qty <= 0) cart.splice(index, 1);
+            
+            updateCartData();
+            if(document.getElementById('view-checkout').classList.contains('hidden') === false){
+                renderCheckoutSummary();
+                if(cart.length === 0) showCatalog(); 
+            }
+        }
+
+        function removeItemFromCart(index) {
+            cart.splice(index, 1);
+            updateCartData();
+            if(document.getElementById('view-checkout').classList.contains('hidden') === false){
+                renderCheckoutSummary();
+                if(cart.length === 0) showCatalog(); 
+            }
+        }
+
+        function updateCartData() {
+            const list = document.getElementById('cart-items-list');
+            const btnProceed = document.getElementById('btn-proceed-checkout');
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            
+            document.getElementById('cart-badge-count').innerText = totalItems;
+
+            if(cart.length === 0) {
+                list.innerHTML = `
+                    <div class="flex flex-col items-center justify-center h-full text-alex-text_dark/40 py-16">
+                        <i class="fa-solid fa-ghost text-5xl mb-4 opacity-50"></i>
+                        <p class="font-bold font-heading text-lg text-alex-text_dark">Aún no hay nada aquí</p>
+                        <p class="font-medium text-xs mt-1">Agrega cositas a tu bolsita.</p>
+                    </div>`;
+                btnProceed.disabled = true;
+            } else {
+                btnProceed.disabled = false;
+                list.innerHTML = cart.map((item, index) => `
+                    <div class="flex gap-4 relative bg-white p-3 rounded-2xl border border-alex-border shadow-sm">
+                        <div class="w-20 h-20 bg-alex-bg_light rounded-xl flex items-center justify-center p-2 shrink-0 border border-alex-border">
+                            <img src="${item.img}" alt="${item.name}" class="h-full object-contain mix-blend-multiply">
+                        </div>
+                        <div class="flex-grow pr-6 flex flex-col justify-center">
+                            <h4 class="font-bold font-heading text-sm text-alex-text_dark leading-tight line-clamp-1">${item.name}</h4>
+                            <div class="text-xs font-bold text-alex-pink_hover mt-1">$${item.price.toFixed(2)} unitario</div>
+                            
+                            <div class="flex items-center gap-3 mt-2">
+                                <div class="flex items-center bg-alex-bg_light border border-alex-border rounded-lg p-0.5">
+                                    <button onclick="changeCartQty(${index}, -1)" class="w-6 h-6 flex items-center justify-center text-alex-text_dark font-black hover:bg-white rounded text-sm">-</button>
+                                    <span class="text-xs font-black w-6 text-center text-alex-text_dark">${item.qty}</span>
+                                    <button onclick="changeCartQty(${index}, 1)" class="w-6 h-6 flex items-center justify-center text-alex-text_dark font-black hover:bg-white rounded text-sm">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute right-3 top-3 h-full flex items-start">
+                             <button onclick="removeItemFromCart(${index})" class="text-alex-text_dark/30 hover:text-red-500 transition" title="Eliminar">
+                                <i class="fa-solid fa-trash-can text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            calculateTotals();
+        }
+
+        function applyPromo() {
+            const input = document.getElementById('promo-code').value.trim(); 
+            if(input.toLowerCase() === 'alex15' || input === 'ALEX15') { 
+                discountMultiplier = 0.15;
+                document.getElementById('drawer-discount-row').classList.remove('hidden');
+                document.getElementById('promo-code').value = '';
+                document.getElementById('promo-code').placeholder = 'CUPÓN APLICADO (-15%)';
+                document.getElementById('promo-code').disabled = true;
+            } else {
+                alert("Ese cupón no existe 🥺. Usa: ALEX15");
+            }
+            calculateTotals();
+        }
+
+        function calculateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const discount = subtotal * discountMultiplier;
+            const total = subtotal - discount;
+
+            document.getElementById('drawer-subtotal').innerText = `$${subtotal.toFixed(2)}`;
+            document.getElementById('drawer-discount').innerText = `-$${discount.toFixed(2)}`;
+            document.getElementById('drawer-total').innerText = `$${total.toFixed(2)}`;
+        }
+
+        function renderCheckoutSummary() {
+            const list = document.getElementById('checkout-items-list');
+            
+            list.innerHTML = cart.map((item, index) => `
+                <div class="flex justify-between items-center text-sm border-b border-alex-border pb-4 gap-3 group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-alex-bg_light border border-alex-border rounded-lg flex items-center justify-center shrink-0 p-1">
+                            <img src="${item.img}" class="h-full object-contain mix-blend-multiply">
+                        </div>
+                        <div>
+                            <p class="font-bold text-xs text-alex-text_dark line-clamp-1">${item.name}</p>
+                            <span class="font-black text-[10px] text-alex-mint bg-alex-mint/10 px-1.5 py-0.5 rounded mt-1 inline-block uppercase">x${item.qty}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <span class="font-black text-alex-pink_hover">$${(item.price * item.qty).toFixed(2)}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const discount = subtotal * discountMultiplier;
+            const finalTotal = (subtotal - discount) + SHIPPING_FEE;
+
+            document.getElementById('chk-subtotal').innerText = `$${subtotal.toFixed(2)}`;
+            
+            if(discount > 0) {
+                document.getElementById('chk-discount-row').classList.remove('hidden');
+                document.getElementById('chk-discount').innerText = `-$${discount.toFixed(2)}`;
+            } else {
+                document.getElementById('chk-discount-row').classList.add('hidden');
+            }
+            
+            document.getElementById('chk-total').innerText = `$${finalTotal.toFixed(2)}`;
+        }
+
+        function toggleCardFields() {
+            const isCard = document.getElementById('pay-card').checked;
+            const container = document.getElementById('card-details-container');
+            
+            if(!isCard) {
+                container.classList.add('opacity-30', 'pointer-events-none');
+                document.querySelectorAll('.card-req-field').forEach(field => {
+                    field.classList.remove('error');
+                    if(field.nextElementSibling) field.nextElementSibling.classList.add('hidden');
+                });
+            } else {
+                container.classList.remove('opacity-30', 'pointer-events-none');
+            }
+        }
+
+        function validateCheckoutForm() {
+            let isValid = true;
+            const reqFields = document.querySelectorAll('.req-field');
+            const cardFields = document.querySelectorAll('.card-req-field');
+            const isCardPayment = document.getElementById('pay-card').checked;
+            
+            [...reqFields, ...cardFields].forEach(field => {
+                field.classList.remove('error');
+                if(field.nextElementSibling) field.nextElementSibling.classList.add('hidden');
+            });
+
+            reqFields.forEach(field => {
+                if (field.value.trim() === '') {
+                    isValid = false;
+                    field.classList.add('error');
+                    if(field.nextElementSibling) field.nextElementSibling.classList.remove('hidden');
+                }
+            });
+
+            if (isCardPayment) {
+                cardFields.forEach(field => {
+                    if (field.value.trim() === '') {
+                        isValid = false;
+                        field.classList.add('error');
+                        if(field.nextElementSibling) field.nextElementSibling.classList.remove('hidden');
+                    }
+                });
+            }
+            return isValid;
+        }
+
+        document.querySelectorAll('.req-field, .card-req-field').forEach(field => {
+            field.addEventListener('input', function() {
+                if (this.value.trim() !== '') {
+                    this.classList.remove('error');
+                    if(this.nextElementSibling) this.nextElementSibling.classList.add('hidden');
+                }
+            });
+        });
+
+        function processPayment(btn) {
+            if (!validateCheckoutForm()) {
+                const primerError = document.querySelector('.error');
+                if (primerError) {
+                    primerError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return; 
+            }
+
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Procesando...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                alert("¡COMPRA EXITOSA! 🎉\n\nTu pedido de Papelería ALex ha sido registrado. Nos comunicaremos contigo por WhatsApp a la brevedad.");
+                
+                cart = [];
+                discountMultiplier = 0;
+                document.getElementById('promo-code').disabled = false;
+                document.getElementById('promo-code').placeholder = 'Código mágico';
+                document.getElementById('drawer-discount-row').classList.add('hidden');
+                
+                document.querySelectorAll('.req-field, .card-req-field').forEach(field => field.value = '');
+                
+                updateCartData();
+                showCatalog();
+                
+                btn.innerHTML = 'Procesar Pago';
+                btn.disabled = false;
+                
+                window.scrollTo(0,0);
+            }, 1500); 
+        }
+
+        updateCartData();
+    </script>
+</body>
+</html>
